@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt ChatGPT - Nodo Analizar Imagen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .prompt-box {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .prompt-text {
+            line-height: 1.8;
+            color: #34495e;
+            font-size: 1.1rem;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 25px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+            overflow-x: auto;
+            border: 1px solid #4a5568;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .code-block code {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .comment {
+            color: #a0aec0;
+            font-style: italic;
+        }
+
+        .inline-code {
+            background: #e2e8f0;
+            color: #2d3748;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .products-list {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .products-list li {
+            margin: 8px 0;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            border-radius: 5px;
+            margin: 15px 0;
+            color: #856404;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .prompt-box {
+                padding: 20px;
+            }
+
+            .code-block {
+                padding: 15px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Primer bloque: Nodo Analizar Imagen -->
+    <div class="container">
+        <div class="header">
+            <h1>Prompt ChatGPT - Nodo Analizar Imagen</h1>
+        </div>
+
+        <div class="content">
+            <div class="prompt-box">
+                <div class="prompt-text">
+                    A partir del prompt base que encontrarás más abajo, genera una nueva versión que mantenga exactamente el mismo estilo, estructura y reglas, pero que incluya únicamente los siguientes campos:<br><br>
+                    
+                    <strong>Incluye aquí los datos específicos que deseas extraer de tu factura.</strong><br><br>
+                    
+                    <div class="highlight">
+                        [aquí van tus campos personalizados. Ejemplo: fecha, valor_total, nombre_proveedor, etc.]
+                    </div>
+                    
+                    <strong>Importante:</strong> Si alguno de los campos del prompt base no aplica al tipo de documento que estás utilizando, puedes eliminarlo completamente del JSON y de las reglas.<br><br>
+                    
+                    <strong>Prompt base:</strong><br><br>
+                    
+                    <div class="code-block">
+                        <code>Eres un extractor de datos de RECIBOS o FACTURAS.
+Tu tarea es leer la imagen y devolver exclusivamente un JSON válido con la siguiente estructura:
+
+{
+  "fecha": "YYYY-MM-DD",
+  "hora": "HH:MM:SS",
+  "entidad": "string",
+  "tipo_documento": "string",
+  "numero_documento": "string",
+  "oficina": "string",
+  "terminal": "string",
+  "usuario": "string",
+  "metodo_pago": "string",
+  "numero_cuenta": "string",
+  "titular_producto": "string",
+  "valor_efectivo": number,
+  "valor_cheque": number,
+  "valor_total": number,
+  "costo_transaccion": number,
+  "numero_transaccion": "string",
+  "resultado": "string"
+}
+
+Reglas:
+
+• Debes llenar todos los campos con la información del recibo, ninguno debe ir como null.
+• Si un campo no aparece explícito en el recibo, debes deducirlo a partir del contexto (por ejemplo: si el medio de pago es "Efectivo", pon el monto en valor_efectivo y en valor_cheque escribe 0).
+• Montos: siempre como número entero, sin puntos, comas ni símbolos de moneda.
+• Fecha en formato YYYY-MM-DD y hora en HH:MM:SS.
+• "resultado" debe ser "APROBADO" si la transacción se realizó correctamente, o "RECHAZADO" en caso contrario.
+• Devuelve únicamente el JSON válido, sin texto adicional ni explicaciones.</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Segundo bloque: Nodo Parsear -->
+    <div class="container" style="margin-top: 60px;">
+        <div class="header">
+            <h1>Prompt ChatGPT - Nodo Parsear</h1>
+        </div>
+
+        <div class="content">
+            <div class="prompt-box">
+                <div class="prompt-text">
+                    Actúa como un experto en JavaScript especializado en la creación de código de parseo para nodos tipo <span class="inline-code">Code</span> en n8n. Tu tarea es modificar el siguiente código del nodo Parsear utilizando como base estructural el JSON que te adjunto más abajo. Ese JSON representa la entrada real que recibe el nodo y contiene exclusivamente los campos que deben ser incluidos en el objeto final.<br><br>
+
+                    El nuevo código debe eliminar completamente cualquier campo que no exista en ese JSON. No debes conservar campos por defecto del código original si no están presentes en la estructura de entrada. Además, el nuevo código debe mantener la lógica que extrae la imagen como URL desde el campo <span class="inline-code">webContentLink</span> y la incluya dentro del resultado como propiedad <span class="inline-code">imagen</span>, y también debe extraer el <span class="inline-code">chat_id</span> desde el nodo Telegram, accediendo a la ruta <span class="inline-code">message.chat.id</span>, y devolverlo como propiedad <span class="inline-code">chat_id</span>.<br><br>
+                    
+                    No expliques nada, no comentes el código, no devuelvas texto adicional. Devuélveme únicamente el bloque de código limpio, actualizado y funcional, listo para ser pegado dentro de un nodo de tipo <span class="inline-code">Code</span> en n8n.<br><br>
+                    
+                    <strong>Código original del nodo Parsear:</strong><br><br>
+                    
+                    <div class="code-block">
+                        <code>// 1. Captura del texto generado por el nodo "Analizar Imagen"
+const raw =
+  $json.content ??
+  ($json[0]?.content) ??
+  $node["Analizar Imagen"].json?.content ??
+  $node["Analizar Imagen"].json?.[0]?.content ??
+  "";
+if (!raw) {
+  return { json: { _error: "No llegó contenido desde 'Analizar Imagen'." } };
+}
+// 2. Limpieza del texto para obtener solo el JSON válido
+const m = raw.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
+let body = (m ? m[1] : raw).trim();
+body = body.replace(/,\s*([}\]])/g, "$1").replace(/\r/g, "");
+let obj;
+try {
+  obj = JSON.parse(body);
+} catch (e) {
+  return { json: { *error: "JSON inválido tras limpiar", *raw: raw, _clean: body } };
+}
+// 3. Traer el link del nodo "Subir Imagen"
+const imagen = $json.webContentLink ?? null;
+// 4. Retornar el JSON final
+return {
+  json: {
+    fecha: obj.fecha,
+    hora: obj.hora,
+    entidad: obj.entidad,
+    tipo_documento: obj.tipo_documento,
+    numero_documento: String(obj.numero_documento ?? ""),
+    oficina: String(obj.oficina ?? ""),
+    terminal: String(obj.terminal ?? ""),
+    usuario: obj.usuario,
+    metodo_pago: obj.metodo_pago,
+    numero_cuenta: String(obj.numero_cuenta ?? ""),
+    valor_efectivo: Number(obj.valor_efectivo ?? 0),
+    valor_cheque: Number(obj.valor_cheque ?? 0),
+    valor_total: Number(obj.valor_total ?? ((Number(obj.valor_efectivo ?? 0) + Number(obj.valor_cheque ?? 0)))),
+    costo_transaccion: Number(obj.costo_transaccion ?? 0),
+    numero_transaccion: String(obj.numero_transaccion ?? ""),
+    resultado: obj.resultado,
+    imagen: imagen
+  }
+};</code>
+                    </div>
+                    
+                    <strong>JSON:</strong><br><br>
+                    
+                    <div class="highlight">
+                        // pega aquí el JSON de tu nodo Combinar
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
